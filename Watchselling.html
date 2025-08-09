@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timepiece - Đồng hồ cao cấp chính hãng</title>
+    <!-- Thư viện bên ngoài (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Tùy chỉnh của bạn -->
+    <link rel="stylesheet" href="Watchselling.css">
+     <script>
+            if (sessionStorage.getItem('viewAllState') === 'open') {
+                document.documentElement.classList.add('view-all-open-on-load');
+            }
+        </script>
+</head>
+<body class="js-loading">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-clock me-2"></i>Watch Store
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Trang chủ</a>
+                    </li>
+                    <li class="nav-item dropdown dropdown-mega">
+                        <a class="nav-link dropdown-toggle" href="#" id="productsDropdown" role="button" data-bs-toggle="dropdown">
+                            Sản phẩm
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-mega" aria-labelledby="productsDropdown">
+    <div class="container">
+        <div class="row">
+            <!-- Cột Danh mục sản phẩm -->
+            <div class="col-md-3">
+                <h5 class="mega-menu-title">Danh mục</h5>
+                <ul class="list-unstyled mega-category-list">
+                    <li class="mb-2 category-item"><a href="#" class="dropdown-item py-2 main-category-link category-toggle"><span>Đồng hồ Nam</span><i class="fas fa-chevron-right ms-auto"></i></a><ul class="list-unstyled ps-3 sub-category-list"><li><a href="#" class="dropdown-item py-1 sub-category-link" data-target="rolex-content">Rolex</a></li><li><a href="#" class="dropdown-item py-1 sub-category-link" data-target="omega-content">Omega</a></li><li><a href="#" class="dropdown-item py-1 sub-category-link" data-target="hublot-content">Hublot</a></li></ul></li>
+                    <li class="mb-2 category-item"><a href="#" class="dropdown-item py-2 main-category-link category-toggle"><span>Đồng hồ Nữ</span><i class="fas fa-chevron-right ms-auto"></i></a><ul class="list-unstyled ps-3 sub-category-list"><li><a href="#" class="dropdown-item py-1 sub-category-link" data-target="cartier-content">Cartier</a></li><li><a href="#" class="dropdown-item py-1 sub-category-link" data-target="chopard-content">Chopard</a></li></ul></li>
+                    <li class="mb-2 category-item"><a href="#" class="dropdown-item py-2 main-category-link" data-target="couple-content">Đồng hồ Đôi</a></li>
+                    <li class="mb-2 category-item"><a href="#" class="dropdown-item py-2 main-category-link" data-target="sports-content">Đồng hồ Thể thao</a></li>
+                    <li class="mb-2 category-item"><a href="#" class="dropdown-item py-2 main-category-link" data-target="luxury-content">Đồng hồ Cao cấp</a></li>
+                </ul>
+            </div>
+            
+            <!-- Cột Hiển thị Sản phẩm (NỘI DUNG ĐỘNG) -->
+            <div class="col-md-9">
+                <h5 class="mega-menu-title clickable" id="mega-product-title" data-target="bestsellers-content">Sản phẩm bán chạy</h5>
+                
+                <!-- Khối sản phẩm bán chạy -->
+                <div id="bestsellers-content" class="mega-product-content active"><div class="row">
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="rolex-submariner" data-product-name="Rolex Submariner" data-product-price="120000000" data-product-image="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200" data-product-description="Biểu tượng của sự sang trọng, Rolex Submariner là chiếc đồng hồ lặn kinh điển." data-product-year="2023" data-product-material="Thép 904L" data-product-origin="Thụy Sĩ"><div class="position-relative"><div class="mega-product-image-container"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=300" class="mega-product-img" alt="Rolex Submariner"></div><span class="mega-product-badge">Bán chạy</span></div><h6 class="mega-product-title">Rolex Submariner</h6><div class="mega-product-price">120.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="omega-seamaster" data-product-name="Omega Seamaster" data-product-price="95000000" data-product-image="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=1200" data-product-description="Sự kết hợp hoàn hảo giữa hiệu suất cao và vẻ ngoài lịch lãm." data-product-year="2022" data-product-material="Vàng 18K Sedna™" data-product-origin="Thụy Sĩ"><div class="position-relative"><div class="mega-product-image-container"><img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=300" class="mega-product-img" alt="Omega Seamaster"></div><span class="mega-product-badge">Giảm 15%</span></div><h6 class="mega-product-title">Omega Seamaster</h6><div class="mega-product-price">95.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="cartier-tank" data-product-name="Cartier Tank" data-product-price="85000000" data-product-image="https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=1200" data-product-description="Tuyên ngôn về phong cách và sự tinh tế dành cho phái đẹp." data-product-year="2023" data-product-material="Vàng hồng" data-product-origin="Pháp"><div class="position-relative"><div class="mega-product-image-container"><img src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=300" class="mega-product-img" alt="Cartier Tank"></div></div><h6 class="mega-product-title">Cartier Tank</h6><div class="mega-product-price">85.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="patek-philippe-nautilus" data-product-name="Patek Philippe Nautilus" data-product-price="250000000" data-product-image="https://www.luxuryhanoi.vn/admin/webroot/uploads/images/PTEK/IMG_1650.JPG" data-product-description="Đỉnh cao của nghệ thuật chế tác đồng hồ, một gia sản truyền đời." data-product-year="2021" data-product-material="Bạch kim" data-product-origin="Thụy Sĩ"><div class="position-relative"><div class="mega-product-image-container"><img src="https://www.luxuryhanoi.vn/admin/webroot/uploads/images/PTEK/IMG_1650.JPG" class="mega-product-img" alt="Đồng hồ Patek Philippe"></div><span class="mega-product-badge">Mới</span></div><h6 class="mega-product-title">Patek Philippe</h6><div class="mega-product-price">250.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                </div></div>
+
+                <!-- Rolex -->
+                <div id="rolex-content" class="mega-product-content"><div class="row">
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="rolex-daytona" data-product-name="Rolex Daytona" data-product-price="450000000" data-product-image="https://cdn.thehourglass.com/Watch_assets_webp/model_gallery_assets_portrait/Slide1_portrait/m126598tbr-0001.webp" data-product-description="Huyền thoại trong thế giới đồng hồ bấm giờ thể thao." data-product-year="2024" data-product-material="Vàng trắng 18K" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://cdn.thehourglass.com/Watch_assets_webp/model_gallery_assets_portrait/Slide1_portrait/m126598tbr-0001.webp" class="mega-product-img" alt="Rolex Daytona"></div><h6 class="mega-product-title">Rolex Daytona</h6><div class="mega-product-price">450.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="rolex-datejust" data-product-name="Rolex Datejust" data-product-price="280000000" data-product-image="https://empireluxury.vn/wp-content/uploads/2022/04/dong-ho-rolex-datejust-36-126233-0023-mat-so-kim-cuong-day-deo-jubilee-6.jpg" data-product-description="Sự thanh lịch vượt thời gian của Rolex." data-product-year="2023" data-product-material="Demi vàng" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://empireluxury.vn/wp-content/uploads/2022/04/dong-ho-rolex-datejust-36-126233-0023-mat-so-kim-cuong-day-deo-jubilee-6.jpg" class="mega-product-img" alt="Rolex Datejust"></div><h6 class="mega-product-title">Rolex Datejust</h6><div class="mega-product-price">280.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="rolex-submariner-2" data-product-name="Rolex Submariner" data-product-price="310000000" data-product-image="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200" data-product-description="Biểu tượng của sự sang trọng, chiếc đồng hồ lặn kinh điển." data-product-year="2023" data-product-material="Thép 904L" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=300" class="mega-product-img" alt="Rolex Submariner"></div><h6 class="mega-product-title">Rolex Submariner</h6><div class="mega-product-price">310.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="rolex-gmt-master-2" data-product-name="Rolex GMT-Master II" data-product-price="350000000" data-product-image="https://cdn.thehourglass.com/Watch_assets_webp/model_gallery_assets_landscape/Slide1_landscape/m126718grnr-0001.webp" data-product-description="Đồng hồ dành cho những người du hành khắp thế giới." data-product-year="2023" data-product-material="Vàng vàng 18K" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://cdn.thehourglass.com/Watch_assets_webp/model_gallery_assets_landscape/Slide1_landscape/m126718grnr-0001.webp" class="mega-product-img" alt="Rolex GMT-Master II"></div><h6 class="mega-product-title">Rolex GMT-Master II</h6><div class="mega-product-price">350.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                </div></div>
+
+                <!-- Omega -->
+                <div id="omega-content" class="mega-product-content"><div class="row">
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="omega-speedmaster" data-product-name="Omega Speedmaster" data-product-price="150000000" data-product-image="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=1200" data-product-description="Chiếc đồng hồ đầu tiên trên mặt trăng." data-product-year="2021" data-product-material="Thép không gỉ" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=300" class="mega-product-img" alt="Omega Speedmaster"></div><h6 class="mega-product-title">Omega Speedmaster</h6><div class="mega-product-price">150.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="omega-seamaster-2" data-product-name="Omega Seamaster" data-product-price="185000000" data-product-image="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=1200" data-product-description="Sự kết hợp hoàn hảo giữa hiệu suất cao và vẻ ngoài lịch lãm." data-product-year="2022" data-product-material="Thép không gỉ" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=300" class="mega-product-img" alt="Omega Seamaster"></div><h6 class="mega-product-title">Omega Seamaster</h6><div class="mega-product-price">185.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="omega-de-ville" data-product-name="Omega De Ville" data-product-price="130000000" data-product-image="https://cdn.luxshopping.vn/Thumnails/Uploads/News/omega-de-ville-prestige-424-20-40-20-02-001-watch-39-5mm.png_980_980.webp" data-product-description="Thiết kế cổ điển, thanh lịch và vượt thời gian." data-product-year="2023" data-product-material="Demi vàng" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://cdn.luxshopping.vn/Thumnails/Uploads/News/omega-de-ville-prestige-424-20-40-20-02-001-watch-39-5mm.png_980_980.webp" class="mega-product-img" alt="Omega De Ville"></div><h6 class="mega-product-title">Omega De Ville</h6><div class="mega-product-price">130.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="omega-constellation" data-product-name="Omega Constellation" data-product-price="160000000" data-product-image="https://cdn.luxshopping.vn/Thumnails/Uploads/News/omega-constellation-131-20-39-20-02-001-watch-39mm.jpg_980_980.webp" data-product-description="Nổi bật với thiết kế 'griffes' (móng vuốt) đặc trưng." data-product-year="2022" data-product-material="Demi vàng" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://cdn.luxshopping.vn/Thumnails/Uploads/News/omega-constellation-131-20-39-20-02-001-watch-39mm.jpg_980_980.webp" class="mega-product-img" alt="Omega Constellation"></div><h6 class="mega-product-title">Omega Constellation</h6><div class="mega-product-price">160.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                </div></div>
+
+                <!-- Hublot -->
+                <div id="hublot-content" class="mega-product-content"><div class="row">
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="hublot-big-bang" data-product-name="Hublot Big Bang" data-product-price="500000000" data-product-image="https://images.unsplash.com/photo-1604242692760-2f7b0c26856d?w=1200" data-product-description="Thiết kế táo bạo và phá cách, một biểu tượng của sự sáng tạo." data-product-year="2023" data-product-material="Gốm Ceramic" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://images.unsplash.com/photo-1604242692760-2f7b0c26856d?w=300" class="mega-product-img" alt="Hublot Big Bang"></div><h6 class="mega-product-title">Hublot Big Bang</h6><div class="mega-product-price">500.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="hublot-classic-fusion" data-product-name="Hublot Classic Fusion" data-product-price="350000000" data-product-image="https://empireluxury.vn/wp-content/uploads/2022/04/dong-ho-hublot-classic-fusion-titanium-42mm-542-nx-1171-rx-3-1.jpg" data-product-description="Sự thanh lịch đương đại với vật liệu Titanium cao cấp." data-product-year="2022" data-product-material="Titanium" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://empireluxury.vn/wp-content/uploads/2022/04/dong-ho-hublot-classic-fusion-titanium-42mm-542-nx-1171-rx-3-1.jpg" class="mega-product-img" alt="Hublot Classic Fusion"></div><h6 class="mega-product-title">Hublot Classic Fusion</h6><div class="mega-product-price">350.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="hublot-spirit-of-big-bang" data-product-name="Spirit of Big Bang" data-product-price="650000000" data-product-image="https://empireluxury.vn/wp-content/uploads/2024/08/dong-ho-hublot-spirit-of-big-bang-sang-bleu-sapphire-648-jx-0102-rt-mxm24-sao-chep-5-scaled.jpg" data-product-description="Thiết kế vỏ tonneau độc đáo cùng bộ máy phức tạp." data-product-year="2024" data-product-material="Sapphire" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://empireluxury.vn/wp-content/uploads/2024/08/dong-ho-hublot-spirit-of-big-bang-sang-bleu-sapphire-648-jx-0102-rt-mxm24-sao-chep-5-scaled.jpg" class="mega-product-img" alt="Hublot Spirit of Big Bang"></div><h6 class="mega-product-title">Spirit of Big Bang</h6><div class="mega-product-price">650.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="hublot-unico" data-product-name="Hublot Unico" data-product-price="700000000" data-product-image="https://empireluxury.vn/wp-content/uploads/2022/04/dong-ho-hublot-big-bang-unico-titanium-blue-42mm-421-nx-5170-rx-1.jpg" data-product-description="Trái tim của Hublot với bộ máy Unico sản xuất in-house." data-product-year="2023" data-product-material="Titanium & Gốm" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://empireluxury.vn/wp-content/uploads/2022/04/dong-ho-hublot-big-bang-unico-titanium-blue-42mm-421-nx-5170-rx-1.jpg" class="mega-product-img" alt="Hublot Unico"></div><h6 class="mega-product-title">Hublot Unico</h6><div class="mega-product-price">700.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                </div></div>
+
+                <!-- Cartier -->
+                <div id="cartier-content" class="mega-product-content"><div class="row">
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="cartier-tank-must" data-product-name="Cartier Tank Must" data-product-price="95000000" data-product-image="https://empireluxury.vn/wp-content/uploads/2024/01/dong-ho-cartier-tank-must-solarbeast-33-7mm-crwsta0059-1.jpg" data-product-description="Phiên bản hiện đại của dòng Tank huyền thoại." data-product-year="2022" data-product-material="Thép không gỉ" data-product-origin="Pháp"><div class="mega-product-image-container"><img src="https://empireluxury.vn/wp-content/uploads/2024/01/dong-ho-cartier-tank-must-solarbeast-33-7mm-crwsta0059-1.jpg" class="mega-product-img" alt="Cartier Tank Must"></div><h6 class="mega-product-title">Cartier Tank Must</h6><div class="mega-product-price">95.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="cartier-panthere" data-product-name="Cartier Panthère" data-product-price="125000000" data-product-image="https://empireluxury.vn/wp-content/uploads/2024/01/dong-ho-cartier-panthere-de-cartier-23mm-crwgpn0038-8.jpg" data-product-description="Thiết kế dây đeo mềm mại như tấm lụa, đầy quyến rũ." data-product-year="2023" data-product-material="Vàng vàng" data-product-origin="Pháp"><div class="mega-product-image-container"><img src="https://empireluxury.vn/wp-content/uploads/2024/01/dong-ho-cartier-panthere-de-cartier-23mm-crwgpn0038-8.jpg" class="mega-product-img" alt="Cartier Panthère"></div><h6 class="mega-product-title">Cartier Panthère</h6><div class="mega-product-price">125.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="cartier-ballon-bleu" data-product-name="Cartier Ballon Bleu" data-product-price="140000000" data-product-image="https://empireluxury.vn/wp-content/uploads/2024/01/dong-ho-cartier-ballon-bleu-de-cartier-28mm-crw4bb0015-2.jpg" data-product-description="Thiết kế tròn trịa như một viên sỏi được đánh bóng." data-product-year="2023" data-product-material="Thép không gỉ" data-product-origin="Pháp"><div class="mega-product-image-container"><img src="https://empireluxury.vn/wp-content/uploads/2024/01/dong-ho-cartier-ballon-bleu-de-cartier-28mm-crw4bb0015-2.jpg" class="mega-product-img" alt="Cartier Ballon Bleu"></div><h6 class="mega-product-title">Cartier Ballon Bleu</h6><div class="mega-product-price">140.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="cartier-santos" data-product-name="Cartier Santos" data-product-price="160000000" data-product-image="https://frodos.com.vn/wp-content/uploads/2024/07/FB6038BA-6013-4499-8724-AE0CAC5848FB-600x603.jpeg" data-product-description="Thiết kế mạnh mẽ với các đinh vít đặc trưng." data-product-year="2022" data-product-material="Thép & Vàng" data-product-origin="Pháp"><div class="mega-product-image-container"><img src="https://frodos.com.vn/wp-content/uploads/2024/07/FB6038BA-6013-4499-8724-AE0CAC5848FB-600x603.jpeg" class="mega-product-img" alt="Cartier Santos"></div><h6 class="mega-product-title">Cartier Santos</h6><div class="mega-product-price">160.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                </div></div>
+
+                <!-- Chopard -->
+                <div id="chopard-content" class="mega-product-content"><div class="row">
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="chopard-happy-sport" data-product-name="Chopard Happy Sport" data-product-price="180000000" data-product-image="https://empireluxury.vn/wp-content/uploads/2024/01/dong-ho-chopard-happy-sport-36mm-278559-6026-3.jpg" data-product-description="Những viên kim cương nhảy múa tự do trên mặt số." data-product-year="2023" data-product-material="Thép & Vàng hồng" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://empireluxury.vn/wp-content/uploads/2024/01/dong-ho-chopard-happy-sport-36mm-278559-6026-3.jpg" class="mega-product-img" alt="Chopard Happy Sport"></div><h6 class="mega-product-title">Chopard Happy Sport</h6><div class="mega-product-price">180.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="chopard-lheure-du-diamant" data-product-name="L'Heure du Diamant" data-product-price="400000000" data-product-image="https://empireluxury.vn/wp-content/uploads/2024/01/dong-ho-chopard-lheure-du-diamant-36mm-139419-1601-3.jpg" data-product-description="Tuyệt tác kim hoàn kết hợp nghệ thuật chế tác đồng hồ." data-product-year="2024" data-product-material="Vàng trắng & Kim cương" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://empireluxury.vn/wp-content/uploads/2024/01/dong-ho-chopard-lheure-du-diamant-36mm-139419-1601-3.jpg" class="mega-product-img" alt="Chopard L'Heure du Diamant"></div><h6 class="mega-product-title">L'Heure du Diamant</h6><div class="mega-product-price">400.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="chopard-imperiale" data-product-name="Chopard Imperiale" data-product-price="220000000" data-product-image="https://frodos.com.vn/wp-content/uploads/2024/08/4m.jpg" data-product-description="Lấy cảm hứng từ vẻ đẹp vương giả của các đế chế." data-product-year="2022" data-product-material="Vàng hồng" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://frodos.com.vn/wp-content/uploads/2024/08/4m.jpg" class="mega-product-img" alt="Chopard Imperiale"></div><h6 class="mega-product-title">Chopard Imperiale</h6><div class="mega-product-price">220.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="chopard-alpine-eagle" data-product-name="Alpine Eagle" data-product-price="300000000" data-product-image="https://frodos.com.vn/wp-content/uploads/2021/03/Capture-253.jpg.webp" data-product-description="Mạnh mẽ và cá tính, lấy cảm hứng từ dãy Alps hùng vĩ." data-product-year="2023" data-product-material="Lucent Steel A223" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://frodos.com.vn/wp-content/uploads/2021/03/Capture-253.jpg.webp" class="mega-product-img" alt="Chopard Alpine Eagle"></div><h6 class="mega-product-title">Alpine Eagle</h6><div class="mega-product-price">300.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                </div></div>
+
+                <!-- Đồng hồ đôi -->
+                <div id="couple-content" class="mega-product-content"><div class="row">
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="tissot-le-locle-couple" data-product-name="Cặp Tissot Le Locle" data-product-price="45000000" data-product-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtFLOC9NJ8FlOJXIwV-1HB9Vx1dZ__jOOscw&s" data-product-description="Sự lựa chọn hoàn hảo cho các cặp đôi yêu thích phong cách cổ điển." data-product-year="2023" data-product-material="Thép không gỉ" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtFLOC9NJ8FlOJXIwV-1HB9Vx1dZ__jOOscw&s" class="mega-product-img" alt="Cặp Tissot Le Locle"></div><h6 class="mega-product-title">Cặp Tissot Le Locle</h6><div class="mega-product-price">45.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="longines-master-couple" data-product-name="Cặp Longines Master" data-product-price="98000000" data-product-image="https://www.donghotot.com.vn/Data/upload/images/Product/Longines/L2_893_5_57_7-L2_257_5_59_7_n.jpg" data-product-description="Biểu tượng của sự sang trọng và gắn kết bền lâu." data-product-year="2022" data-product-material="Demi vàng" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://www.donghotot.com.vn/Data/upload/images/Product/Longines/L2_893_5_57_7-L2_257_5_59_7_n.jpg" class="mega-product-img" alt="Cặp Longines Master"></div><h6 class="mega-product-title">Cặp Longines Master</h6><div class="mega-product-price">98.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="cartier-santos-couple" data-product-name="Cặp Cartier Santos" data-product-price="210000000" data-product-image="https://cititime.com.vn/wp-content/uploads/2022/08/dong-ho-cartier-rep-11-1.jpg" data-product-description="Cùng nhau khẳng định phong cách mạnh mẽ và độc đáo." data-product-year="2023" data-product-material="Thép không gỉ" data-product-origin="Pháp"><div class="mega-product-image-container"><img src="https://cititime.com.vn/wp-content/uploads/2022/08/dong-ho-cartier-rep-11-1.jpg" class="mega-product-img" alt="Cặp Cartier Santos"></div><h6 class="mega-product-title">Cặp Cartier Santos</h6><div class="mega-product-price">210.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="rolex-datejust-couple" data-product-name="Cặp Rolex Datejust" data-product-price="350000000" data-product-image="https://bizweb.dktcdn.net/100/367/913/products/dong-ho-cap-rolex-date-just-pin-36mm-28mm-9.jpg?v=1726033467783" data-product-description="Sự lựa chọn đỉnh cao, minh chứng cho tình yêu vĩnh cửu." data-product-year="2022" data-product-material="Demi vàng" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://bizweb.dktcdn.net/100/367/913/products/dong-ho-cap-rolex-date-just-pin-36mm-28mm-9.jpg?v=1726033467783" class="mega-product-img" alt="Cặp Rolex Datejust"></div><h6 class="mega-product-title">Cặp Rolex Datejust</h6><div class="mega-product-price">350.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                </div></div>
+
+                <!-- Đồng hồ thể thao -->
+                <div id="sports-content" class="mega-product-content"><div class="row">
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="g-shock-ga-2100" data-product-name="G-Shock GA-2100" data-product-price="4500000" data-product-image="https://cdn.tgdd.vn/Products/Images/7264/289339/g-shock-ga-2100-1a1dr-nam-1-2-750x500.jpg" data-product-description="Bền bỉ, cá tính và không bao giờ lỗi mốt." data-product-year="2023" data-product-material="Nhựa resin" data-product-origin="Nhật Bản"><div class="mega-product-image-container"><img src="https://cdn.tgdd.vn/Products/Images/7264/289339/g-shock-ga-2100-1a1dr-nam-1-2-750x500.jpg" class="mega-product-img" alt="G-Shock GA-2100"></div><h6 class="mega-product-title">G-Shock GA-2100</h6><div class="mega-product-price">4.500.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="tissot-t-race-motogp" data-product-name="Tissot T-Race MotoGP" data-product-price="25000000" data-product-image="https://cdn.vuanhwatch.com/media/products/20493/dong-ho-nam-tissot-t-race-motogp-chronograph-automatic-black-dial-men-s-watch-t1154273705101-mau-den-6486bd4505c95-12062023133757.jpg" data-product-description="Lấy cảm hứng từ những cuộc đua xe mô tô đỉnh cao." data-product-year="2024" data-product-material="Thép không gỉ" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://cdn.vuanhwatch.com/media/products/20493/dong-ho-nam-tissot-t-race-motogp-chronograph-automatic-black-dial-men-s-watch-t1154273705101-mau-den-6486bd4505c95-12062023133757.jpg" class="mega-product-img" alt="Tissot T-Race MotoGP"></div><h6 class="mega-product-title">Tissot T-Race MotoGP</h6><div class="mega-product-price">25.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="tag-heuer-carrera" data-product-name="TAG Heuer Carrera" data-product-price="135000000" data-product-image="https://cdn.luxshopping.vn/Thumnails/Uploads/News/tag-heuer-carrera-cbn2a1a-ba0643-44mm.png_980_980.webp" data-product-description="Biểu tượng của tốc độ và di sản đua xe." data-product-year="2023" data-product-material="Thép không gỉ" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://cdn.luxshopping.vn/Thumnails/Uploads/News/tag-heuer-carrera-cbn2a1a-ba0643-44mm.png_980_980.webp" class="mega-product-img" alt="TAG Heuer Carrera"></div><h6 class="mega-product-title">TAG Heuer Carrera</h6><div class="mega-product-price">135.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="seiko-prospex-diver" data-product-name="Seiko Prospex Diver" data-product-price="15500000" data-product-image="https://donghoquanglam.com/100/408/269/products/spb383j1-large.png.webp" data-product-description="Đồng hồ lặn chuyên nghiệp với chất lượng Nhật Bản." data-product-year="2022" data-product-material="Thép không gỉ" data-product-origin="Nhật Bản"><div class="mega-product-image-container"><img src="https://donghoquanglam.com/100/408/269/products/spb383j1-large.png.webp" class="mega-product-img" alt="Seiko Prospex Diver"></div><h6 class="mega-product-title">Seiko Prospex Diver</h6><div class="mega-product-price">15.500.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                </div></div>
+
+                <!-- Đồng hồ cao cấp -->
+                <div id="luxury-content" class="mega-product-content"><div class="row">
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="patek-philippe-5270p" data-product-name="Patek Philippe 5270P" data-product-price="2500000000" data-product-image="https://empireluxury.vn/wp-content/uploads/2024/09/patek-philippe-grand-complications-5270p-014-laquered-green-8.jpg" data-product-description="Một trong những chiếc đồng hồ phức tạp và danh giá nhất." data-product-year="2024" data-product-material="Bạch kim (Platinum)" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://empireluxury.vn/wp-content/uploads/2024/09/patek-philippe-grand-complications-5270p-014-laquered-green-8.jpg" class="mega-product-img" alt="Patek Philippe Grand Complications"></div><h6 class="mega-product-title">Patek Philippe 5270P</h6><div class="mega-product-price">2.500.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="ap-royal-oak" data-product-name="AP Royal Oak" data-product-price="1800000000" data-product-image="https://empireluxury.vn/wp-content/uploads/2022/04/dong-ho-audemars-piguet-royal-oak-selfwinding-37mm-15450st-oo-1256st-03-1.jpg" data-product-description="Thiết kế bát giác huyền thoại của Gérald Genta." data-product-year="2022" data-product-material="Thép không gỉ" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://empireluxury.vn/wp-content/uploads/2022/04/dong-ho-audemars-piguet-royal-oak-selfwinding-37mm-15450st-oo-1256st-03-1.jpg" class="mega-product-img" alt="Audemars Piguet Royal Oak"></div><h6 class="mega-product-title">AP Royal Oak</h6><div class="mega-product-price">1.800.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="vacheron-constantin-overseas" data-product-name="V. Constantin Overseas" data-product-price="1550000000" data-product-image="https://frodos.com.vn/wp-content/uploads/2024/08/Anh-chup-Man-hinh-2024-08-09-luc-10.59.38.png" data-product-description="Sự thanh lịch thể thao từ một trong 'bộ ba thần thánh'." data-product-year="2023" data-product-material="Vàng hồng" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://frodos.com.vn/wp-content/uploads/2024/08/Anh-chup-Man-hinh-2024-08-09-luc-10.59.38.png" class="mega-product-img" alt="Vacheron Constantin Overseas"></div><h6 class="mega-product-title">V. Constantin Overseas</h6><div class="mega-product-price">1.550.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                    <div class="col-md-3 col-6"><div class="mega-product-card" data-product-id="jaeger-lecoultre-reverso" data-product-name="J-LeCoultre Reverso" data-product-price="980000000" data-product-image="https://frodos.com.vn/wp-content/uploads/2024/07/Anh-chup-Man-hinh-2024-07-01-luc-14.18.08.png" data-product-description="Thiết kế lật mặt độc đáo, một biểu tượng của Art Deco." data-product-year="2022" data-product-material="Thép không gỉ" data-product-origin="Thụy Sĩ"><div class="mega-product-image-container"><img src="https://frodos.com.vn/wp-content/uploads/2024/07/Anh-chup-Man-hinh-2024-07-01-luc-14.18.08.png" class="mega-product-img" alt="Jaeger-LeCoultre Reverso"></div><h6 class="mega-product-title">J-LeCoultre Reverso</h6><div class="mega-product-price">980.000.000₫</div><a href="#" class="btn btn-sm btn-outline-primary mt-2">Xem ngay</a></div></div>
+                </div></div>
+            </div>
+        </div>
+    </div>
+</div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Giới thiệu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Liên hệ</a>
+                    </li>
+                </ul>
+                
+                <div class="ms-3 d-flex align-items-center">
+                    <!-- ĐÃ CẬP NHẬT KHU VỰC TÌM KIẾM -->
+                    <div class="dropdown me-2">
+                        <a class="btn btn-outline-dark dropdown-toggle" href="#" role="button" id="searchDropdown" data-bs-toggle="dropdown"><i class="fas fa-search"></i></a>
+                        <div class="dropdown-menu dropdown-menu-end p-3" style="min-width: 300px;" aria-labelledby="searchDropdown">
+                           <form class="d-flex" id="search-form">
+                                <input class="form-control me-2" type="search" placeholder="Tìm kiếm..." id="main-search-input" aria-label="Search" autocomplete="off">
+                                <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
+                            </form>
+
+                            <!-- THÊM KHUNG CHỨA GỢI Ý TÌM KIẾM TẠI ĐÂY -->
+                            <div id="search-suggestions-container"></div>
+                           <div class="mt-2">
+                                <h6 class="text-muted">Tìm kiếm phổ biến:</h6>
+                                <!-- Cập nhật cho Rolex -->
+                                <a href="#products" class="badge bg-light text-dark me-1 mb-1 popular-search-term" data-category-filter="rolex-content">Rolex</a>
+                                <!-- Cập nhật cho Omega -->
+                                <a href="#products" class="badge bg-light text-dark me-1 mb-1 popular-search-term" data-category-filter="omega-content">Omega</a>
+                                <!-- Cập nhật cho Đồng hồ nam: Lấy sản phẩm từ 3 danh mục con -->
+                                <a href="#products" class="badge bg-light text-dark me-1 mb-1 popular-search-term" data-category-filter="rolex-content,omega-content,hublot-content">Đồng hồ nam</a>
+                                <!-- Giữ nguyên cho Đồng hồ Cao cấp -->
+                                <a href="#products" class="badge bg-light text-dark me-1 mb-1 popular-search-term" data-category-filter="luxury-content">Đồng hồ Cao cấp</a>
+                            </div>
+                        </div>
+                    </div>
+                                      <!-- ===== CẬP NHẬT KHU VỰC TÀI KHOẢN ===== -->
+                    <!-- ===== KHU VỰC TÀI KHOẢN ĐỘNG ===== -->
+<div id="user-account-section" class="me-2">
+    
+    <!-- TRẠNG THÁI MẶC ĐỊNH: CHƯA ĐĂNG NHẬP -->
+    <a href="login.html" class="btn btn-outline-dark">
+        <i class="fas fa-user"></i>
+    </a>
+
+    <!-- TRẠNG THÁI KHI ĐÃ ĐĂNG NHẬP (SẼ BỊ ẨN BAN ĐẦU) -->
+    <div class="dropdown" id="user-dropdown" style="display: none;">
+        <a class="btn btn-outline-dark d-flex align-items-center dropdown-toggle" href="#" role="button" id="userDropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="badge bg-primary rounded-circle me-2" id="user-initials">A</span>
+    <span id="user-name-display">Username</span>
+</a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdownMenuLink">
+            <li><a class="dropdown-item" href="profile.html">Thông tin tài khoản</a></li>
+            <li><a class="dropdown-item" href="#">Lịch sử mua hàng</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" id="logout-btn">Đăng xuất</a></li>
+        </ul>
+    </div>
+
+</div>
+<!-- ===== KẾT THÚC CẬP NHẬT ===== -->
+                    <!-- ===== KẾT THÚC CẬP NHẬT ===== -->
+                    <!-- ================== KHỐI GIỎ HÀNG ĐẦY ĐỦ - SAO CHÉP VÀ DÁN TOÀN BỘ KHỐI NÀY ================== -->
+<div class="dropdown">
+    <!-- NÚT BẤM GIỎ HÀNG (PHẢI GIỮ LẠI PHẦN NÀY) -->
+    <a class="btn btn-outline-dark position-relative" href="#" role="button" id="cartDropdown" data-bs-toggle="dropdown">
+        <i class="fas fa-shopping-cart"></i>
+        <!-- Số lượng sản phẩm trên icon, ban đầu ẩn đi -->
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none;">0</span>
+    </a>
+
+    <!-- NỘI DUNG DROPDOWN (PHẦN NÀY CHÚNG TA ĐÃ SỬA) -->
+    <div class="dropdown-menu dropdown-menu-end p-3" style="min-width: 350px;" aria-labelledby="cartDropdown">
+        <h5 class="mb-3">Giỏ hàng</h5>
+        
+        <!-- Vùng chứa các sản phẩm trong giỏ hàng (sẽ được JS điền vào) -->
+        <div id="cart-items-container">
+            <p class="text-center text-muted small">Giỏ hàng của bạn đang trống.</p>
+        </div>
+        
+        <!-- Vùng chứa tổng tiền và nút thanh toán (ban đầu sẽ bị ẩn) -->
+        <div id="cart-summary" style="display: none;">
+            <hr>
+            <div class="d-flex justify-content-between mb-2">
+                <span>Tạm tính:</span>
+                <span class="fw-bold subtotal-value">0₫</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+                <span>Phí vận chuyển:</span>
+                <span>Miễn phí</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary w-100" id="checkout-btn">Thanh toán</a>
+        </div>
+    </div>
+</div>
+<!-- ================== KẾT THÚC KHỐI GIỎ HÀNG ================== -->
+    </nav>
+
+    <!-- Các section còn lại giữ nguyên -->
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container text-center">
+            <h1 class="display-3 fw-bold mb-4">BỘ SƯU TẬP ĐỒNG HỒ CAO CẤP 2025</h1>
+            <p class="lead mb-5">Khám phá những mẫu đồng hồ sang trọng từ các thương hiệu hàng đầu thế giới</p>
+            <a href="#products" class="btn btn-warning btn-lg px-4 py-2">KHÁM PHÁ NGAY</a>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-5 bg-light" id="products">
+        <div class="container">
+            <div class="row mb-5"><div class="col text-center"><h2 class="section-title">SẢN PHẨM NỔI BẬT</h2>
+                <p class="text-muted">Những mẫu đồng hồ được yêu thích nhất hiện nay</p></div></div>
+            
+            <!-- THÊM KHU VỰC CHO THÔNG BÁO TÌM KIẾM -->
+            <div id="search-results-message" class="row mb-4" style="display: none;"></div>
+
+           <!-- Sản phẩm nổi bật (Đã được cập nhật với ảnh mới và chức năng xem chi tiết) -->
+<!-- Sản phẩm nổi bật (Đã được cập nhật đầy đủ dữ liệu để xem chi tiết) -->
+<div class="row" id="featured-products-row">
+    <!-- Sản phẩm 1: Rolex Submariner -->
+    <div class="col-md-3 mb-4">
+        <div class="card product-card h-100" 
+             data-product-id="rolex-submariner" 
+             data-product-name="Rolex Submariner" 
+             data-product-price="120000000" 
+             data-product-image="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" 
+             data-product-description="Một biểu tượng của sự sang trọng, Rolex Submariner là chiếc đồng hồ lặn kinh điển, nổi tiếng với khả năng chống nước vượt trội lên đến 300m và thiết kế mạnh mẽ, bền bỉ."
+             data-product-year="2023"
+             data-product-material="Thép không gỉ 904L"
+             data-product-origin="Thụy Sĩ">
+            
+            <a href="product-detail.html" class="product-link text-decoration-none">
+                <span class="discount-badge">-20%</span>
+                <div class="product-image-container">
+                    <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Rolex Submariner" loading="lazy">
+                </div>
+                <div class="card-body pb-0">
+                    <h5 class="card-title text-dark">Rolex Submariner</h5>
+                </div>
+            </a>
+            
+            <div class="card-body pt-0">
+                <p class="card-text text-muted">Đồng hồ nam chống nước 300m</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-danger fw-bold">120.000.000₫</span>
+                        <span class="text-decoration-line-through text-muted ms-2">150.000.000₫</span>
+                    </div>
+                    <a href="#" class="btn btn-sm btn-outline-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sản phẩm 2: Omega Seamaster -->
+    <div class="col-md-3 mb-4">
+        <div class="card product-card h-100"
+             data-product-id="omega-seamaster" 
+             data-product-name="Omega Seamaster" 
+             data-product-price="95000000" 
+             data-product-image="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" 
+             data-product-description="Omega Seamaster là sự kết hợp hoàn hảo giữa hiệu suất cao và vẻ ngoài lịch lãm. Đây là lựa chọn lý tưởng cho các doanh nhân thành đạt, yêu thích sự chính xác và phong cách tinh tế."
+             data-product-year="2022"
+             data-product-material="Vàng 18K Sedna™"
+             data-product-origin="Thụy Sĩ">
+             
+            <a href="product-detail.html" class="product-link text-decoration-none">
+                <div class="product-image-container">
+                    <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Omega Seamaster" loading="lazy">
+                </div>
+                <div class="card-body pb-0">
+                    <h5 class="card-title text-dark">Omega Seamaster</h5>
+                </div>
+            </a>
+            <div class="card-body pt-0">
+                <p class="card-text text-muted">Đồng hồ nam dành cho doanh nhân</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div><span class="fw-bold">95.000.000₫</span></div>
+                    <a href="#" class="btn btn-sm btn-outline-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sản phẩm 3: Cartier Tank -->
+    <div class="col-md-3 mb-4">
+        <div class="card product-card h-100"
+             data-product-id="cartier-tank" 
+             data-product-name="Cartier Tank" 
+             data-product-price="85000000" 
+             data-product-image="https://images.unsplash.com/photo-1539874754764-5a96559165b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" 
+             data-product-description="Với thiết kế hình chữ nhật độc đáo và các đường nét thanh lịch, Cartier Tank là một tuyên ngôn về phong cách và sự tinh tế dành cho phái đẹp."
+             data-product-year="2023"
+             data-product-material="Vàng hồng"
+             data-product-origin="Pháp">
+
+            <a href="product-detail.html" class="product-link text-decoration-none">
+                <span class="discount-badge">-15%</span>
+                <div class="product-image-container">
+                    <img src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Cartier Tank" loading="lazy">
+                </div>
+                <div class="card-body pb-0">
+                    <h5 class="card-title text-dark">Cartier Tank</h5>
+                </div>
+            </a>
+            <div class="card-body pt-0">
+                <p class="card-text text-muted">Đồng hồ nữ sang trọng</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-danger fw-bold">85.000.000₫</span>
+                        <span class="text-decoration-line-through text-muted ms-2">100.000.000₫</span>
+                    </div>
+                    <a href="#" class="btn btn-sm btn-outline-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sản phẩm 4: Patek Philippe -->
+    <div class="col-md-3 mb-4">
+        <div class="card product-card h-100"
+             data-product-id="patek-philippe" 
+             data-product-name="Patek Philippe Nautilus" 
+             data-product-price="250000000" 
+             data-product-image="https://www.luxuryhanoi.vn/admin/webroot/uploads/images/PTEK/IMG_1650.JPG" 
+             data-product-description="Được mệnh danh là đỉnh cao của nghệ thuật chế tác đồng hồ, Patek Philippe là biểu tượng của sự xa xỉ và đẳng cấp bậc nhất, một gia sản truyền đời."
+             data-product-year="2021"
+             data-product-material="Bạch kim"
+             data-product-origin="Thụy Sĩ">
+             
+            <a href="product-detail.html" class="product-link text-decoration-none">
+                <div class="product-image-container">
+                    <img src="https://www.luxuryhanoi.vn/admin/webroot/uploads/images/PTEK/IMG_1650.JPG" class="card-img-top" alt="Đồng hồ Patek Philippe Nautilus" loading="lazy">
+                </div>
+                <div class="card-body pb-0">
+                    <h5 class="card-title text-dark">Patek Philippe</h5>
+                </div>
+            </a>
+            <div class="card-body pt-0">
+                <p class="card-text text-muted">Đồng hồ cao cấp bậc nhất</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div><span class="fw-bold">250.000.000₫</span></div>
+                    <a href="#" class="btn btn-sm btn-outline-primary add-to-cart-btn"><i class="fas fa-cart-plus"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div class="row mt-3">
+                <div class="col text-center">
+                    <a href="#" id="view-all-products-btn" class="btn btn-outline-primary px-4">XEM TẤT CẢ SẢN PHẨM</a>
+                    <a href="#" class="btn btn-outline-secondary px-4 collapse-products-btn" style="display: none;">
+                        <i class="fas fa-chevron-up me-2"></i>THU GỌN
+                    </a>
+                </div>
+            </div>
+
+            <div id="all-products-container" style="display: none;">
+                <div class="row mt-5 mb-4">
+                    <div class="col text-center">
+                        <h2 class="section-title">TOÀN BỘ SẢN PHẨM</h2>
+                    </div>
+                </div>
+                <div class="row" id="all-products-row">
+                </div>
+                <div class="row mt-2">
+                    <div class="col text-center" id="bottom-collapse-btn-container">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- About Section (Đã được cập nhật đầy đủ 6 ảnh với chức năng Modal) -->
+<section class="py-5 about-section" id="about">
+    <div class="container">
+        <div class="row mb-5"><div class="col text-center"><h2 class="section-title">HÀNH TRÌNH TIMEPIECE</h2><p class="text-muted">Từ đam mê đến thương hiệu đồng hồ hàng đầu Việt Nam</p></div></div>
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <div class="position-relative rounded overflow-hidden shadow-lg">
+                            <!-- Ảnh chính (ĐÃ THÊM THUỘC TÍNH MODAL) -->
+                            <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                                 class="img-fluid w-100 gallery-image" alt="Không gian cửa hàng Timepiece" 
+                                 style="height: 400px; object-fit: cover;"
+                                 data-bs-toggle="modal" data-bs-target="#imageModal"
+                                 data-title="Showroom Timepiece Hà Nội"
+                                 data-img-src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80">
+                            <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: rgba(0,0,0,0.6);"><h5 class="mb-0">Showroom Timepiece Hà Nội</h5><small>123 Nguyễn Trãi, Thanh Xuân</small></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mb-3 rounded overflow-hidden shadow-sm">
+                            <!-- Ảnh khu trưng bày (ĐÃ THÊM THUỘC TÍNH MODAL) -->
+                            <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" 
+                                 class="img-fluid w-100 gallery-image" alt="Khu trưng bày sản phẩm" 
+                                 style="height: 190px; object-fit: cover;"
+                                 data-bs-toggle="modal" data-bs-target="#imageModal"
+                                 data-title="Khu Trưng Bày Sản Phẩm"
+                                 data-img-src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80">
+                        </div>
+                        <div class="rounded overflow-hidden shadow-sm">
+                            <!-- Ảnh khu tư vấn (ĐÃ THÊM THUỘC TÍNH MODAL) -->
+                            <img src="https://images.unsplash.com/photo-1605733513597-a8f8341084e6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" 
+                                 class="img-fluid w-100 gallery-image" alt="Khu tư vấn khách hàng" 
+                                 style="height: 190px; object-fit: cover;"
+                                 data-bs-toggle="modal" data-bs-target="#imageModal"
+                                 data-title="Khu Vực Tư Vấn Khách Hàng"
+                                 data-img-src="https://images.unsplash.com/photo-1605733513597-a8f8341084e6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80">
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3 g-2">
+                    <div class="col-4">
+                        <img src="https://charminghome.com.vn/wp-content/uploads/2017/06/Kinh-Nghi%E1%BB%87m-Thi%E1%BA%BFt-K%E1%BA%BF-C%E1%BB%ADa-H%C3%A0ng-%C4%90%E1%BB%93ng-H%E1%BB%93-1.jpg" 
+                             class="img-fluid rounded shadow-sm gallery-image" alt="Góc làm việc" 
+                             style="height: 100px; width: 100%; object-fit: cover;"
+                             data-bs-toggle="modal" data-bs-target="#imageModal"
+                             data-title="Góc Làm Việc"
+                             data-img-src="https://charminghome.com.vn/wp-content/uploads/2017/06/Kinh-Nghi%E1%BB%87m-Thi%E1%BA%BFt-K%E1%BA%BF-C%E1%BB%ADa-H%C3%A0ng-%C4%90%E1%BB%93ng-H%E1%BB%93-1.jpg">
+                    </div>
+                    <div class="col-4">
+                        <img src="https://file.hstatic.net/1000269795/file/img_0227_1f40f66294e74d838c3196e402316e9e.jpg" 
+                             class="img-fluid rounded shadow-sm gallery-image" alt="Khu bảo hành" 
+                             style="height: 100px; width: 100%; object-fit: cover;"
+                             data-bs-toggle="modal" data-bs-target="#imageModal"
+                             data-title="Khu Vực Bảo Hành"
+                             data-img-src="https://file.hstatic.net/1000269795/file/img_0227_1f40f66294e74d838c3196e402316e9e.jpg">
+                    </div>
+                    <div class="col-4">
+                        <img src="https://media-cdn-v2.laodong.vn/storage/newsportal/2024/3/2/1310384/Ca-Phe-Tphcm-3.jpeg" 
+                             class="img-fluid rounded shadow-sm gallery-image" alt="Góc cà phê" 
+                             style="height: 100px; width: 100%; object-fit: cover;"
+                             data-bs-toggle="modal" data-bs-target="#imageModal"
+                             data-title="Góc Cà Phê Thư Giãn"
+                             data-img-src="https://media-cdn-v2.laodong.vn/storage/newsportal/2024/3/2/1310384/Ca-Phe-Tphcm-3.jpeg">
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="ps-lg-4">
+                    <h3 class="mb-4">Câu Chuyện Của Chúng Tôi</h3>
+                    <p class="mb-4" style="line-height: 1.8;">Năm 2013, từ một cửa hàng nhỏ tại con phố Nguyễn Trãi, Hà Nội, Timepiece đã ra đời với sứ mệnh mang đến những chiếc đồng hồ cao cấp chính hãng cho người Việt. <span class="d-block mt-2">Chúng tôi tự hào khi hiện tại sở hữu không gian showroom <strong>200m²</strong> với đầy đủ các thương hiệu đồng hồ hàng đầu thế giới.</span></p>
+                    <div class="features mb-4">
+                        <div class="d-flex mb-3">
+                            <div class="bg-light rounded-circle p-2 me-3"><i class="fas fa-expand text-primary" style="font-size: 1.2rem;"></i></div>
+                            <div>
+                                <h5 class="mb-1">Không gian sang trọng</h5>
+                                <p class="text-muted mb-0">Showroom thiết kế theo phong cách tối giản, tôn vinh vẻ đẹp của từng sản phẩm</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-3">
+                            <div class="bg-light rounded-circle p-2 me-3"><i class="fas fa-couch text-primary" style="font-size: 1.2rem;"></i></div>
+                            <div>
+                                <h5 class="mb-1">Khu trải nghiệm</h5>
+                                <p class="text-muted mb-0">Khách hàng có thể trực tiếp đeo thử và cảm nhận sản phẩm</p>
+                            </div>
+                        </div>
+                        <div class="d-flex">
+                            <div class="bg-light rounded-circle p-2 me-3"><i class="fas fa-coffee text-primary" style="font-size: 1.2rem;"></i></div>
+                            <div>
+                                <h5 class="mb-1">Khu thư giãn</h5>
+                                <p class="text-muted mb-0">Không gian cà phê riêng biệt để thảo luận về đồng hồ</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-2">
+                        <a href="#" class="btn btn-primary me-2"><i class="fas fa-map-marker-alt me-2"></i>Xem vị trí</a>
+                        <a href="#" class="btn btn-outline-primary"><i class="fas fa-images me-2"></i>Tham quan 360°</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Contact Section -->
+    <section class="py-5 bg-light" id="contact">
+        <div class="container">
+            <div class="row mb-5"><div class="col text-center"><h2 class="section-title">LIÊN HỆ VỚI CHÚNG TÔI</h2><p class="text-muted">Mọi thắc mắc xin vui lòng liên hệ</p></div></div>
+            <div class="row">
+                <div class="col-md-6 mb-4 mb-md-0"><div class="card border-0 h-100"><div class="card-body p-4"><h4 class="mb-4">Thông tin liên hệ</h4><div class="d-flex mb-4"><i class="fas fa-map-marker-alt text-primary me-3 mt-1"></i><div><h5>Địa chỉ</h5><p class="text-muted mb-0">Tầng 5, Tòa nhà Timepiece, 123 Nguyễn Trãi, Thanh Xuân, Hà Nội</p></div></div><div class="d-flex mb-4"><i class="fas fa-phone-alt text-primary me-3 mt-1"></i><div><h5>Điện thoại</h5><p class="text-muted mb-0">0904 123 456 - 024 1234 5678</p></div></div><div class="d-flex mb-4"><i class="fas fa-envelope text-primary me-3 mt-1"></i><div><h5>Email</h5><p class="text-muted mb-0">info@timepiece.vn</p></div></div><div class="d-flex"><i class="fas fa-clock text-primary me-3 mt-1"></i><div><h5>Giờ làm việc</h5><p class="text-muted mb-0">8:00 - 20:00 (Thứ 2 - Chủ nhật)</p></div></div></div></div></div>
+                <div class="col-md-6"><div class="card border-0 h-100"><div class="card-body p-4"><h4 class="mb-4">Gửi tin nhắn cho chúng tôi</h4><form><div class="mb-3"><input type="text" class="form-control" placeholder="Họ và tên" required></div><div class="mb-3"><input type="email" class="form-control" placeholder="Email" required></div><div class="mb-3"><input type="tel" class="form-control" placeholder="Số điện thoại"></div><div class="mb-3"><textarea class="form-control" rows="5" placeholder="Nội dung" required></textarea></div><button type="submit" class="btn btn-primary w-100">GỬI TIN NHẮN</button></form></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4"><h5 class="mb-4"><i class="fas fa-clock me-2"></i>TIMEPIECE</h5><p class="mb-4">Timepiece tự hào là địa chỉ uy tín hàng đầu về đồng hồ cao cấp chính hãng tại Việt Nam, mang đến những sản phẩm chất lượng cùng dịch vụ hoàn hảo.</p><div class="mb-4"><h6 class="mb-3">Đăng ký nhận tin</h6><div class="input-group"><input type="email" class="form-control" placeholder="Email của bạn"><button class="btn btn-primary" type="button">ĐĂNG KÝ</button></div></div><div><h6 class="mb-3">Theo dõi chúng tôi</h6><a href="#" class="btn btn-outline-light btn-sm me-2"><i class="fab fa-facebook-f"></i></a><a href="#" class="btn btn-outline-light btn-sm me-2"><i class="fab fa-instagram"></i></a><a href="#" class="btn btn-outline-light btn-sm me-2"><i class="fab fa-youtube"></i></a><a href="#" class="btn btn-outline-light btn-sm"><i class="fab fa-tiktok"></i></a></div></div>
+                <div class="col-lg-2 col-md-4 mb-4"><h5 class="mb-4">VỀ CHÚNG TÔI</h5><ul class="list-unstyled"><li class="mb-2"><a href="#about">Giới thiệu</a></li><li class="mb-2"><a href="#about">Lịch sử phát triển</a></li><li class="mb-2"><a href="#about">Tầm nhìn - Sứ mệnh</a></li><li class="mb-2"><a href="#about">Tuyển dụng</a></li><li class="mb-2"><a href="#contact">Hệ thống cửa hàng</a></li></ul></div>
+                <div class="col-lg-2 col-md-4 mb-4"><h5 class="mb-4">CHÍNH SÁCH</h5><ul class="list-unstyled"><li class="mb-2"><a href="#">Chính sách bảo hành</a></li><li class="mb-2"><a href="#">Chính sách đổi trả</a></li><li class="mb-2"><a href="#">Chính sách vận chuyển</a></li><li class="mb-2"><a href="#">Chính sách thanh toán</a></li><li class="mb-2"><a href="#">Bảo mật thông tin</a></li></ul></div>
+                <div class="col-lg-2 col-md-4 mb-4"><h5 class="mb-4">HỖ TRỢ</h5><ul class="list-unstyled"><li class="mb-2"><a href="#">Hướng dẫn mua hàng</a></li><li class="mb-2"><a href="#">Câu hỏi thường gặp</a></li><li class="mb-2"><a href="#">Chính sách bảo mật</a></li><li class="mb-2"><a href="#">Điều khoản sử dụng</a></li><li class="mb-2"><a href="#contact">Liên hệ</a></li></ul></div>
+                <div class="col-lg-2 col-md-4 mb-4"><h5 class="mb-4">THANH TOÁN</h5><img src="https://placehold.co/200x100?text=Payment+Methods" alt="Phương thức thanh toán" class="img-fluid mb-3">VẬN CHUYỂN</h5><img src="https://placehold.co/200x60?text=Shipping+Partners" alt="Đối tác vận chuyển" class="img-fluid"></div>
+            </div>
+            <hr class="my-4">
+            <div class="row"><div class="col-md-6 text-center text-md-start"><p class="mb-0">© 2023 Timepiece. Bảo lưu mọi quyền.</p></div><div class="col-md-6 text-center text-md-end"><p class="mb-0">Giấy chứng nhận ĐKKD số: 0123456789 do Sở KHĐT Hà Nội cấp ngày 01/01/2023</p></div></div>
+        </div>
+    </footer>
+
+    <!-- Thư viện JavaScript (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- ================== MODAL HIỂN THỊ HÌNH ẢNH ================== -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Tiêu đề ảnh</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img src="" id="modalImage" class="img-fluid" alt="Hình ảnh phóng to">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ================== KẾT THÚC MODAL ================== -->
+    <!-- JavaScript Tùy chỉnh của bạn -->
+    <script src="Watchselling.js"></script>
+    <!-- THÊM NÚT "VỀ ĐẦU TRANG" TẠI ĐÂY -->
+    <a href="#" id="back-to-top-btn" class="btn btn-primary rounded-circle shadow-lg">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+</body>
+</html>

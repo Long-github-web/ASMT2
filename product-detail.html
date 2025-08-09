@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm</title>
+    <!-- Thư viện và CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Watchselling.css">
+    <style>
+        /* CSS nội tuyến đơn giản cho trang chi tiết */
+        body { background-color: #f8f9fa; }
+        .product-detail-card { background-color: #fff; border: none; }
+        .product-specs { list-style: none; padding-left: 0; }
+        .product-specs li { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #eee; }
+        .product-specs li strong { color: #555; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="Watchselling.html">
+                <i class="fas fa-clock me-2"></i>Watch Store
+            </a>
+            <a href="#" id="back-to-shopping-btn" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-2"></i>Quay lại mua sắm
+            </a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div id="product-detail-container" class="card product-detail-card p-4 shadow-sm">
+            <div class="row g-5">
+                <!-- Cột hình ảnh -->
+                <div class="col-lg-6">
+                    <img src="" id="product-image" class="img-fluid rounded" alt="Ảnh sản phẩm">
+                </div>
+
+                <!-- Cột thông tin -->
+                <div class="col-lg-6">
+                    <h1 class="fw-bold" id="product-name">Tên sản phẩm</h1>
+                    <hr>
+                    
+                    <ul class="product-specs">
+                        <li><strong>Giá bán:</strong> <span class="fs-4 text-danger fw-bold" id="product-price">0₫</span></li>
+                        <li><strong>Năm sản xuất:</strong> <span id="product-year">Đang cập nhật</span></li>
+                        <li><strong>Chất liệu:</strong> <span id="product-material">Đang cập nhật</span></li>
+                        <li><strong>Xuất xứ:</strong> <span id="product-origin">Đang cập nhật</span></li>
+                    </ul>
+
+                    <hr>
+                    <h5 class="mt-4">Mô tả sản phẩm</h5>
+                    <p id="product-description">Mô tả chi tiết sẽ hiển thị tại đây.</p>
+                    <button id="detail-add-to-cart" class="btn btn-outline-primary btn-lg flex-grow-1">
+        <i class="fas fa-cart-plus me-2"></i>Thêm vào giỏ
+    </button>
+    <!-- Nút Đặt hàng ngay -->
+    <button id="buy-now-btn" class="btn btn-danger btn-lg flex-grow-1">
+        <i class="fas fa-shopping-bag me-2"></i>Đặt hàng ngay
+    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JS -->
+    <script src="product-detail.js"></script>
+</body>
+</html>

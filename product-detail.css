@@ -1,0 +1,133 @@
+/* product-detail.css */
+
+body {
+    background-color: #f8f9fa;
+}
+
+/* KHÓA 1: CHẶN CỘT ẢNH TRÀN RA NGOÀI */
+.image-gallery-column {
+    overflow: hidden; /* Đây là dòng quan trọng nhất, ngăn mọi thứ bên trong tràn ra ngoài */
+}
+
+/* --- Image Gallery & Zoom --- */
+.main-image-container {
+    position: relative;
+    overflow: hidden; 
+    cursor: zoom-in;
+}
+
+.main-image {
+    width: 100%;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.zoom-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    transform-origin: top left;
+}
+
+.main-image-container:hover .zoom-image {
+    opacity: 1;
+}
+
+.thumbnail-images {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.thumbnail-images img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    transition: border-color 0.2s ease;
+}
+
+.thumbnail-images img:hover, .thumbnail-images img.active-thumb {
+    border-color: var(--primary-color);
+}
+
+
+/* KHÓA 2: BẢO VỆ CỘT THÔNG TIN */
+.product-info-column {
+    position: relative;
+    z-index: 1; 
+    background-color: #fff; /* Nền trắng để che đi mọi thứ phía sau */
+    padding: 2rem;
+    border-radius: 0.375rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+
+/* --- Các style còn lại --- */
+.product-price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.product-description {
+    line-height: 1.7;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+}
+
+.quantity-selector .btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.quantity-selector .form-control {
+    width: 60px;
+    text-align: center;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+/* Ẩn mũi tên mặc định của input number */
+.quantity-selector input[type=number]::-webkit-inner-spin-button, 
+.quantity-selector input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; /* Dành riêng cho Chrome, Safari, Edge */
+  margin: 0; 
+}
+
+.quantity-selector input[type=number] {
+  -moz-appearance: textfield; /* Dành riêng cho Firefox */
+  appearance: none; /* Thuộc tính tiêu chuẩn để làm hài lòng trình soạn thảo và tăng tính tương thích */
+}
+
+.nav-tabs .nav-link {
+    color: var(--dark-color);
+    border-bottom: 3px solid transparent;
+}
+.nav-tabs .nav-link.active {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background-color: transparent;
+}
+
+.tab-content {
+    padding: 2rem;
+    border: 1px solid #dee2e6;
+    border-top: none;
+    background-color: #fff;
+}

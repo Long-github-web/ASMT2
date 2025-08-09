@@ -1,0 +1,8 @@
+body {
+    background-color: #f8f9fa; /* Màu nền giống phần sản phẩm */
+    padding-top: 0; /* Ghi đè CSS chính */
+}
+
+.card {
+    border: none;
+}
